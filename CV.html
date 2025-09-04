@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página Personal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f8f9fa;
+            color: #333333;
+        }
+
+        /* Encabezado */
+        .header {
+            height: 200px;
+            width: 100%;
+            background: linear-gradient(135deg, #000000 0%, #1a1a2e 50%, #16213e 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        /* Elementos decorativos de fondo */
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 70%, rgba(0, 123, 255, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(0, 162, 255, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 60% 40%, rgba(0, 80, 200, 0.05) 0%, transparent 50%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                linear-gradient(45deg, transparent 30%, rgba(0, 123, 255, 0.05) 40%, transparent 50%),
+                linear-gradient(-45deg, transparent 60%, rgba(0, 162, 255, 0.03) 70%, transparent 80%);
+        }
+
+        /* Contenido del encabezado */
+        .header-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            position: relative;
+            z-index: 2;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        /* Contenedor de la foto de perfil */
+        .profile-container {
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .profile-photo {
+            width: 150px;
+            height: 170px;
+            border-radius: 50%;
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 
+                0 0 0 2px rgba(0, 123, 255, 0.3),
+                0 8px 25px rgba(0, 0, 0, 0.4),
+                inset 0 0 0 2px rgba(255, 255, 255, 0.1);
+            object-fit: cover;
+            transition: all 0.3s ease;
+            animation: fadeInScale 1s ease-out 0.2s both;
+        }
+
+        .profile-photo:hover {
+            transform: scale(1.05);
+            border-color: rgba(0, 123, 255, 0.5);
+            box-shadow: 
+                0 0 0 2px rgba(0, 123, 255, 0.5),
+                0 12px 35px rgba(0, 0, 0, 0.5),
+                inset 0 0 0 2px rgba(255, 255, 255, 0.2);
+        }
+
+        /* Efecto de resplandor alrededor de la foto */
+        .profile-container::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 123, 255, 0.1) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+            z-index: -1;
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        /* Contenido del texto ajustado */
+        .text-content {
+            text-align: left;
+            flex: 1;
+        }
+
+        .name {
+            font-size: 3.2rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #ffffff 0%, #e3f2fd 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .location {
+            font-size: 1.1rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            color: #b3d9ff;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        /* Elementos decorativos adicionales */
+        .decorative-line {
+            position: absolute;
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, #007bff 50%, transparent 100%);
+            width: 200px;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        /* Animaciones */
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(120deg); }
+            66% { transform: translate(-20px, 20px) rotate(240deg); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { 
+                opacity: 0.3;
+                transform: translate(-50%, -50%) scale(1);
+            }
+            50% { 
+                opacity: 0.1;
+                transform: translate(-50%, -50%) scale(1.1);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+
+            .text-content {
+                text-align: center;
+            }
+
+            .profile-photo {
+                width: 100px;
+                height: 100px;
+            }
+
+            .profile-container::before {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .name {
+                font-size: 2.5rem;
+                letter-spacing: 1px;
+            }
+            
+            .location {
+                font-size: 1rem;
+            }
+
+            .decorative-line {
+                width: 150px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-content {
+                gap: 15px;
+            }
+
+            .profile-photo {
+                width: 80px;
+                height: 80px;
+            }
+
+            .profile-container::before {
+                width: 100px;
+                height: 100px;
+            }
+
+            .name {
+                font-size: 2rem;
+            }
+            
+            .location {
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Contenido de ejemplo debajo del encabezado */
+        .content {
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .content h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .content p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        /* Contenedor principal */
+        .main-container {
+            display: flex;
+            min-height: calc(100vh - 200px);
+        }
+
+        /* Menú lateral */
+        .sidebar {
+            width: 280px;
+            background-color: #000000;
+            padding: 30px 0;
+            border-right: 2px solid #333;
+        }
+
+        .nav-menu {
+            list-style: none;
+            margin-bottom: 40px;
+        }
+
+        .nav-item {
+            margin: 0;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 18px 30px;
+            color: #cccccc;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .nav-link:hover {
+            background-color: #1a1a1a;
+            color: #0066cc;
+            border-left: 4px solid #0066cc;
+            padding-left: 35px;
+        }
+
+        /* Botones de redes sociales */
+        .social-buttons {
+            padding: 0 30px;
+        }
+
+        .social-title {
+            color: #cccccc;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            width: 45px;
+            height: 45px;
+            background-color: #1a1a1a;
+            border: 2px solid #333;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #cccccc;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background-color: #0066cc;
+            border-color: #0066cc;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        /* Área de contenido */
+        .content-area {
+            flex: 1;
+            padding: 40px;
+            background-color: #ffffff;
+            box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .content-section h2 {
+            color: #0066cc;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+
+        .content-section p {
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: #555555;
+            font-size: 1.1rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .main-container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                order: 2;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .name {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="profile-container">
+                <img src="/assets/img/cv.jpeg" 
+                     alt="Foto de perfil" 
+                     class="profile-photo">
+            </div>
+            <div class="text-content">
+                <h1 class="name">Nicolás A. Musso</h1>
+                <h3 class="location"> Curriculum Vitae</h3>
+                <p class="location">La Plata, Argentina</p>
+            </div>
+        </div>
+        <div class="decorative-line"></div>
+    </header>
+
+    <div class="main-container">
+        <nav class="sidebar">
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="showContent('resumen')">Resumen profesional</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="showContent('experiencia')">Experiencia laboral</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="showContent('educacion')">Educación y Cursos</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="showContent('habilidades')">Habilidades</a>
+                </li>
+                <!--<li class="nav-item">
+                    <a href="#" class="nav-link" onclick="showContent('aficiones')">Aficiones e intereses</a>
+                </li>
+                -->
+            </ul>
+
+            <div class="social-buttons">
+                <h3 class="social-title">Contacto</h3>
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/in/namusso/" target=:_blank class="social-link" title="LinkedIn: https://www.linkedin.com/in/namusso/">💼</a>
+                    <a href="https://wa.me/+542213645952" target=:_blank class="social-link" title="Whatsapp: +54 221 364-5952">📞</a>
+                    <a href="mailto:nmusso@gmail.com" target=:_blank class="social-link" title="Correo: nmusso@gmail.com">✉️</a>
+                </div>
+            </div>
+        </nav>
+
+        <main class="content-area">
+            <div id="resumen" class="content-section active">
+                <h2>Resumen Profesional</h2>
+                <p>Profesional con más de 10 años de experiencia en ventas, atención al cliente y gestión logistica. Especializado en el asesoramiento técnico y comercial en los sectores de tecnologia y electrodomésticos. Destaco por mi capacidad para identificar las necesidades del cliente y of recer soluciones personalizadas, logrando relaciones comerciales duraderas. Competencias sólidas en manejo de stock, logistica y soporte técnico, así como en la implementación de estrategias para incrementar ventas.</p>
+            
+            </div>
+
+            <div id="experiencia" class="content-section">
+                <h2>Experiencia Laboral</h2>
+                <h3>FREELANCE. NIC COMPUTACIÓN. 2024 - actualidad
+<p>Asesoramiento en ventas tecnológicas. 
+Solución de problemas técnicos de hardware y software.</p>
+<h3>TÉCNICO DE SOPORTE IT. IDM INFORMÁTICA. 2023 </h3>
+<p>Reparación de notebooks y  PCs. incluyendo mantenimiento preventivo.
+Armado de PCs de escritorio y venta de accesorios e insumos.
+Manejo de caja y posnets.</p>
+<h3>ENCARGADO DE DEPÓSITO. VENTAS Y TÉCNICO DE SOPORTE IT. LA PLATA NOTEBOOKS. 2019 - 2023</h3>
+<p>Venta y asesoramiento técnico-comercial a clientes en tienda. telefónico y redes sociales.
+Manejo del sistema de gestión Global Blue Point (GBP).
+Apertura y cierre del local.
+Control de stock. logística y envíos mediante correo y plataformas como MercadoLibre.
+Configuración y armado de equipos de cómputo.</p>
+<h3>SOPORTE TÉCNICO INTEGRAL EN SOFTWARE Y HARDWARE DE GASTRONOMÍA. OPEN RESTOSOFT. 2014 - 2019 </h3>
+<p>Logros: 75% de Mejora en tiempos de instalación totales mediante el uso de scripts de desarrollo propio.
+Mejora sustancial en satisfacción de los clientes.
+Administración de más de 500 clientes tanto dentro como fuera del país.
+Punto principal de referencia en área técnica tanto para vendedores como  para otros miembros del equipo.
+Mejora de procesos existentes para diseño y armado de redes, mejorando así la calidad y estabilidad 
+de las implementaciones.</p>
+<h3>VENDEDOR DE SALÓN, FRÁVEGA. 2012 – 2013 </h3>
+<p>Vendedor Retail en Frávega La Plata (sucursal 15) de electrodomésticos y productos informáticos
+Asesoramiento personalizado en productos electrónicos y electrodomésticos.
+Destacado en Cross-selling.
+Capacitado en caracteristicas técnicas para optimizar la experiencia del cliente.</p>
+
+       </div>
+
+            <div id="educacion" class="content-section">
+                <h2>Educación y Cursos</h2> 
+                <h3>Formación Académica</h3>
+                <ul>
+                <li>Licenciatura en Informática (inc) - UNLP (La Plata) </li>
+                <li>Licenciatura y Profesorado en Música, orientación Dirección Coral (inc) - UNLP (La Plata)</li>
+
+                <li>Bachiller especializado en Música, con orientación en Códigos Experimentales - Bachillerato de Bellas Artes. UNLP (La Plata) </li>
+                <li>Licenciatura en Música, orientación Dirección Coral (inc)</li>
+                </ul>
+                <p></p>
+                <h3>Cursos realizados</h3>
+                <p>   </p>
+                <h4> 2025</h4>
+                <ul>
+                    <li>Platenses Programando el Futuro - Municipalidad de La Plata y Facultad de Informática de la UNLP</li>
+                    <li>CSS Avanzado - Academia Desafío Latam</li>
+                    <li>Introducción al desarrollo Web - Academia Desafío Latam</li>
+                    <li>Los Cinco Principios para construir una mentalidad de éxito - LinkedIn Learning</li>
+                    <li>Concienciación sobre Ciberseguridad. Seguridad en la nube - LinkedIn Learning</li>
+                    <li>Ciberseguridad. Herramientas y monitoreo en la gestión de incidentes - LinkedIn Learning</li>
+                    <li>Aprende a liderarte: autocontrol y autogestión para el éxito laboral y
+personal - LinkedIn Learning</li>
+                    <li>Fundamentos del soporte técnico: Telecomunicaciones - LinkedIn Learning</li>
+                    <li>Ciberseguridad. Herramientas y monitoreo en la gestión de incidentes - LinkedIn Learning</li>
+                    <li>Fundamentos de Ciberseguridad - LinkedIn Learning </li>
+                    <li>Inglés de negocios: Comunicación y gestión de crisis - LinkedIn Learning</li>              
+                    <li>Artificial Intelligence Fundamentals - Mind Luster </li>
+                </ul>
+                <p></p>
+                    <h4> 2024</h4>
+                <ul>
+                    <li>Reparación de PC de cero a Experto - Comunidad Reparando</li>
+                    <li>Introducción al Sistema Operativo Debian - Comunidad Reparando</li>
+                    <li>Curso intensivo de Barista Profesional (Nivel Inicial) - Sarajevo Café</li>
+                </ul>
+                <p></p>
+                     <h4> 2023</h4> 
+                <ul>
+                    <li>Network Basics - Cisco Networking Academy</li>
+                    <li>Computer Hardware Basics - Cisco Networking Academy</li>         
+                </ul>
+                <p> </p>
+                    <h4> 2017</h4>
+                <ul>
+                    <li>Introducción a la Seguridad Cibernética - Cisco Networking Academy</li>
+                    <li>Mobility Fundamentals Series: Wireless Technology and Standards - Cisco Networking Academy</li> 
+                </ul>
+                <p></p>
+                    <h4> 2016</h4>
+                <ul>
+                    <li>IT Essentials - Fundación Proydesa, Cisco y Cessi</li>
+                </ul>    
+            </div>
+
+            <div id="habilidades" class="content-section">
+                <h2>Habilidades</h2>
+    <ul>
+        <li>Atención al cliente</li>
+        <li>Negociación</li>
+        <li>Conocimiento en productos tecnológicos</li>
+        <li>Logistica</li>
+        <li>Hardware</li>
+        <li>Trabajo en equipo</li>
+        <li>Capacidad de aprendizaje</li>
+        <li>Habilidad para aprender</li>
+        <li>Orientación al cliente</li>
+        <li>Microsoft Office</li>
+        <li>Organización</li>
+        <li>Ventas</li>
+        <li>Cierre de ventas</li>
+        <li>Gestión de inventarios</li>
+        <li>Soporte técnico</li>
+        <li>Software</li>
+        <li>Adaptabilidad a nuevas tecnologias</li>
+        <li>Gestión de archivos</li>
+        <li>Capacidad de trabajo</li>
+        <li>Atención al detalle</li>
+        <li>Comunicación</li>
+        <li>ChatGPT</li>
+    </ul>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function showContent(sectionId) {
+            // Ocultar todas las secciones
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Mostrar la sección seleccionada
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.classList.add('active');
+            }
+            
+            // Remover estado activo de todos los enlaces
+            const links = document.querySelectorAll('.nav-link');
+            links.forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Agregar estado activo al enlace clickeado
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
